@@ -1,23 +1,23 @@
 {
   "testScores": {
     "Payment System Tests": {
-      "PaSyTe1": 0,
-      "PaSyTe2": 0,
-      "PaSyTe3": 0,
-      "PaSyTe4": 0,
-      "PaSyTe5": 0,
-      "PaSyTe6": 0,
-      "PaSyTe7": 0,
-      "PaSyTe8": 0,
-      "PaSyTe9": 0,
-      "PaSyTe10": 0,
-      "PaSyTe11": 0,
-      "PaSyTe12": 0,
-      "PaSyTe13": 0,
-      "PaSyTe14": 0,
-      "PaSyTe15": 0,
-      "PaSyTe16": 0,
-      "PaSyTe17": 0
+      "PaSyTe1": 1,
+      "PaSyTe2": 1,
+      "PaSyTe3": 1,
+      "PaSyTe4": 1,
+      "PaSyTe5": 1,
+      "PaSyTe6": 1,
+      "PaSyTe7": 1,
+      "PaSyTe8": 1,
+      "PaSyTe9": 1,
+      "PaSyTe10": 1,
+      "PaSyTe11": 1,
+      "PaSyTe12": 1,
+      "PaSyTe13": 1,
+      "PaSyTe14": 1,
+      "PaSyTe15": 1,
+      "PaSyTe16": 1,
+      "PaSyTe17": 1
     },
     "Restaurant System Tests": {
       "ReSyTe1": 1,
@@ -108,8 +108,8 @@
     "Restaurant System Tests printDescriptions does not use instanceof checks": "ReSyTe15"
   },
   "humanReadable": {
-    "Payment System Tests": "0/17",
-    "finalTestScore": "FINAL SCORE: 15/32",
+    "Payment System Tests": "17/17",
+    "finalTestScore": "FINAL SCORE: 32/32",
     "Restaurant System Tests": "15/15"
   }
 }
