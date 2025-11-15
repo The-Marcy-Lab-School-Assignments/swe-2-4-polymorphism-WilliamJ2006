@@ -51,6 +51,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
+This code demonstrates **polymorphism** because it repedately uses the same interface to provide different results. When using `getArea()`, it refers to the **prototype chain** of the **instance** to find the **method**. Because each instance in the array is made from either the `Circle` or `Square` **subclasses**, `getArea()` will refer to their respective class prototypes to find the `getArea()` method. 
 ---
 
 ## Prompt 2
@@ -111,3 +112,53 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() { 
+    return `Playing: "${this.title}"`; 
+  }
+}
+
+class Song extends Media{
+  constructor(title, artist) {
+    super(title);
+    this.artist = artist;
+  }
+  play() {
+    return `♪ ${super.play()} by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title);
+    this.host = host;
+  }
+  play() {
+    return `🎙️ ${super.play()} hosted by ${this.host}`;
+  }
+}
+
+const playlist = [
+  new Song("Thriller", "Michael Jackson"),
+  new Podcast("CodeNewbie", "Saron Yitbarek"),
+  new Media("voice-memo.mp3")
+];
+
+playlist.forEach(item => {
+  console.log(item.play());
+});
+```
+
+The changes I made to `Song` and `Podcast`, is making them both **subclasses** of `Media` and adding a super inside of the constructor to assign `title` to a **property** inside of each **instance**. I also changed the `playSong()` and `playPodcast()` methods to `play()` in both subclasses to use polymorphism in the `forEach`. By using the same name for each, the loop will refer to the **prototype chain** of the class prototype of each instance even if all of them use the same method.
+
+For adding a new `Video` **method**, with the original code, you would have to create a new **class** that takes in a `title` and `creator`, assigned them to **properties** inside the `constructor` and create a new `playVideo()` method. 
+
+Using the modified code, after making `Video` a subclass of `Media`, you can use `super(title)` and only manually assign `creator`. To add on, instead of creating a new `playVideo()` method that needs to be called differently, by using **polymorphism**, we can name it `play()` like in the other classes. Due to polymorphism and the **prototype chain**, each `play()` will refer to their class prototpyes and will return the right string. This also removes each instanceof check in the original.
+
+You can also use `super.play()` in each subclass method in order to reuse the original `play()` method.
